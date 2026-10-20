@@ -1,81 +1,16 @@
 ---
-import Root from "$/layouts/minimal.astro";
-import { getPostHref, sortPostsByDate } from "$/lib/blog";
-import Divider from "$/lib/divider.svelte";
-import OverscrollTail from "$/lib/overscroll-tail.astro";
-import { ArrowRightIcon } from "@lucide/svelte";
-import { format } from "$/lib/date";
-import Blurb from "./_blurb.svelte";
-import { getCollection } from "astro:content";
-
-const allPosts = sortPostsByDate(await getCollection("blog"));
-const posts = allPosts.slice(0, 4);
-
-const latest = posts[0];
 ---
 
-<Root
-  description="Personal site of Jacob with writing, software projects, experiments, and notes on code, fiction, and building things."
->
-  <div data-page-content class="content-bg @container">
-    <!-- Blurb + Socials -->
-    <div class="px-7 py-6">
-      <Blurb client:load />
-      <div class="flex items-center gap-6 flex-wrap mt-2">
-        <a
-          href="https://github.com/jafupy"
-          class="font-mono text-sm text-old-rose transition-colors hover:underline underline-offset-4"
-        >
-          GitHub
-        </a>
-        <a
-          href="https://x.com/jafupy"
-          class="font-mono text-sm text-old-rose transition-colors hover:underline underline-offset-4"
-        >
-          Twitter
-        </a>
-        <a
-          href="mailto:hello@jafupy.com"
-          class="font-mono text-sm text-old-rose transition-colors hover:underline underline-offset-4"
-        >
-          hello@jafupy.com
-        </a>
-      </div>
-    </div>
-
-    <!-- Featured — bleeds 1rem past card edges -->
-    <div class="-mx-4 cursor-pointer group">
-      <a
-        href={getPostHref(latest)}
-        class="p-5 flex flex-col border border-mauve-100/20 rounded-xl bg-mauve-800"
-      >
-        <div
-          class="font-mono text-xs tracking-widest uppercase text-mauve-400 mb-3"
-        >
-          latest yappery/tangent/ragebait/"blog post"
-        </div>
-        <h2
-          class="font-serif text-2xl leading-snug mb-3 group-hover:text-white transition-colors"
-        >
-          {latest.data.title}
-        </h2>
-        <p class="text-mauve-400 text-sm leading-relaxed mb-4">
-          {latest.data.description}
-        </p>
-        <div class="w-full flex items-center gap-2.5 pt-1">
-          <span class="font-mono text-xs text-mauve-400 whitespace-nowrap">
-            {format(latest.data.date)}
-          </span>
-          <Divider />
-          <span
-            class="inline-flex items-center gap-2 font-mono text-xs text-mauve-400 transition-colors group-hover:text-mauve-300"
-          >
-            Read
-            <ArrowRightIcon class="size-4" />
-          </span>
-        </div>
-      </a>
-    </div>
-  </div>
-  <OverscrollTail />
-</Root>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+	</head>
+	<body>
+		<h1>Astro</h1>
+	</body>
+</html>

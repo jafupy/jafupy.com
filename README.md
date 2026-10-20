@@ -1,70 +1,51 @@
-# jafupy.com
-
-Source for [jafupy.com](https://jafupy.com), Jacob's personal site.
-
-The site is a place for writing, projects, experiments, and small interactive
-pieces. It is built with Astro for routing/content and Svelte for client-side
-interactions.
-
-## Quick Start
+# Astro Starter Kit: Minimal
 
 ```sh
-bun install
-bun run dev
+npm create astro@latest -- --template minimal
 ```
 
-Other useful commands:
+<!-- ASTRO:REMOVE:START -->
 
-```sh
-bun run check
-bun run build
-bun run preview
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/minimal)
+[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/minimal)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/minimal/devcontainer.json)
+
+<!-- ASTRO:REMOVE:END -->
+
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+
+## 🚀 Project Structure
+
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
 ```
 
-## Architecture
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
 
-Astro handles the site shell, routes, content collections, server output, and
-deployment adapter. Svelte is used for interactive components such as the
-command palette, telescope text interactions, HUD UI, and emulator pages.
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
 
-Search is served through Astro Actions in `src/actions/index.ts`. It combines
-static navigation entries, project metadata, command palette tags, and writing
-content, then ranks matches with Fuse.js.
+Any static assets, like images, can be placed in the `public/` directory.
 
-## Repository Map
+## 🧞 Commands
 
-- `src/pages/`: route entry points
-- `src/layouts/`: shared Astro layouts
-- `src/content/blog/`: writing content
-- `src/content/cmdk-tags/`: command palette filter metadata
-- `src/actions/`: Astro server actions
-- `src/lib/cmdk/`: command palette implementation
-- `src/lib/telescope/`: expandable text interaction components
-- `src/emulator/`: terminal, game, and emulator experiments
-- `src/projects/`: project metadata
-- `src/styles/`: global CSS and typography
+All commands are run from the root of the project, from a terminal:
 
-## Writing
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-Published posts live as Markdown files in `src/content/blog/`.
+## 👀 Want to learn more?
 
-```md
----
-title: Post title
-date: 2026-03-26
-description: Short summary
----
-```
-
-Routes are generated as `/writing/<year>/<slug>/`.
-
-## Deployment
-
-The site is configured for Vercel using `@astrojs/vercel` with server output
-and sitemap generation.
-
-## Licensing
-
-Source code is licensed under the MIT License. Written content under
-`src/content/blog/**` and human-authored text displayed on pages is copyright
-Jacob and all rights reserved. See `LICENSE.md` for details.
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
