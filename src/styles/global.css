@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-default: "JetBrains Mono Variable";
+  --font-sans: "Bricolage Grotesque Variable", sans;
+  --font-mono: "JetBrains Mono Variable";
+  --font-serif: "Brygada 1918 Variable", serif;
+}
+
+html {
+    font-size: 14px;
+    color: #333;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-serif);
+    color: black;
+    font-weight: 500;
+
+    margin-top: 0.75em;
+    margin-bottom: 0.25em;
+}
+
+h1 {
+    font-size: 2.83rem; /* = 1.414^3 */
+}
+h2 {
+    font-size: 2rem; /* = 1.414^2 */
+}
+h3 {
+    font-size: 1.414rem;/* = 1.414 */
+}
