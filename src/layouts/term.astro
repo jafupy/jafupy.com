@@ -1,0 +1,33 @@
+---
+import "../tty/tty.css";
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#101820" />
+        <meta
+            name="description"
+            content="A local-first WebAssembly terminal. Play Rust Snake, offline."
+        />
+        <link
+            rel="preload"
+            href="/tty/fonts/JetBrainsMonoNerdFontMono-Regular.ttf"
+            as="font"
+            type="font/ttf"
+            crossorigin
+        />
+        <link rel="manifest" href="/tty/manifest.webmanifest" />
+        <link rel="icon" type="image/svg+xml" href="/tty/icon.svg" />
+        <link rel="apple-touch-icon" href="/tty/icon-192.png" />
+        <title>tty / jafupy</title>
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>

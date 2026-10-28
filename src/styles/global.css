@@ -1,32 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  --font-default: "JetBrains Mono Variable";
-  --font-sans: "Bricolage Grotesque Variable", sans;
-  --font-mono: "JetBrains Mono Variable";
-  --font-serif: "Brygada 1918 Variable", serif;
+    --font-sans: "Bricolage Grotesque Variable", sans-serif;
+    --font-mono: "JetBrains Mono Variable", monospace;
+    --font-serif: "Brygada 1918 Variable", serif;
 }
 
 html {
     font-size: 14px;
     color: #333;
+
+    @media (prefers-color-scheme: dark) {
+        background: #111;
+        color: #ccc;
+    }
 }
 
-h1, h2, h3 {
+@media (prefers-color-scheme: dark) {
+    svg { color: #eee; }
+}
+
+:is(h1, h2, h3):not(.reset) {
     font-family: var(--font-serif);
-    color: black;
     font-weight: 500;
+    color: black;
+    margin-block: 0.75em 0.25em;
 
-    margin-top: 0.75em;
-    margin-bottom: 0.25em;
+    @media (prefers-color-scheme: dark) {
+        color: #eee;
+    }
 }
 
-h1 {
-    font-size: 2.83rem; /* = 1.414^3 */
+h1:not(.reset) { font-size: 2.828rem; }
+h2:not(.reset) { font-size: 2rem; }
+h3:not(.reset) { font-size: 1.414rem; }
+
+ul.items li > a h3,
+a:not(:has(*)) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-blue-300);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+    transition:
+        text-decoration-color 200ms,
+        text-decoration-thickness 200ms;
 }
-h2 {
-    font-size: 2rem; /* = 1.414^2 */
-}
-h3 {
-    font-size: 1.414rem;/* = 1.414 */
+
+ul.items li:hover > a h3,
+a:not(:has(*)):hover {
+    text-decoration-color: var(--color-blue-400);
+    text-decoration-thickness: 2px;
 }

@@ -1,0 +1,4 @@
+/target/
+snake-save.json
+*.tmp
+

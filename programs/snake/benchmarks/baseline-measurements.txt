@@ -1,0 +1,10 @@
+length=64 ns/frame=29477 allocations/frame=493.52 bytes/frame=686.90 writes/frame=20.44
+length=6000 ns/frame=85466 allocations/frame=518.67 bytes/frame=832.28 writes/frame=18.35
+length=64 ns/frame=29747 allocations/frame=493.52 bytes/frame=686.90 writes/frame=20.44
+length=6000 ns/frame=94256 allocations/frame=518.67 bytes/frame=832.28 writes/frame=18.35
+length=64 ns/frame=33911 allocations/frame=493.52 bytes/frame=686.90 writes/frame=20.44
+length=6000 ns/frame=94882 allocations/frame=518.67 bytes/frame=832.28 writes/frame=18.35
+length=64 ns/frame=34694 allocations/frame=493.52 bytes/frame=686.90 writes/frame=20.44
+length=6000 ns/frame=96436 allocations/frame=518.67 bytes/frame=832.28 writes/frame=18.35
+length=64 ns/frame=36498 allocations/frame=493.52 bytes/frame=686.90 writes/frame=20.44
+length=6000 ns/frame=96684 allocations/frame=518.67 bytes/frame=832.28 writes/frame=18.35

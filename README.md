@@ -46,6 +46,27 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Browser terminal: `/tty/snake/`
+
+Vanilla-JS Ghostty terminal running the supplied Rust Snake as WASIX. Its writable
+`/workspace` volume is backed by IndexedDB; a scoped PWA service worker caches the
+terminal and bundled program for offline use.
+
+```sh
+bun install
+bun run dev                    # Open /tty/snake/; offline caching is disabled in dev
+bun run test:tty               # IndexedDB volume unit tests
+bunx playwright install chromium
+bun run test:tty:browser       # Production build + real-browser/offline tests
+bun run build:snake            # Optional: rebuild the checked-in WASIX binary
+```
+
+See [terminal usage and persistence](docs/tty.md),
+[hosting headers and offline deployment](docs/tty-hosting.md), and
+[the Rust/WASIX build](programs/snake/WASIX.md). Production needs HTTPS and the
+scoped COOP/COEP headers; deployment on an arbitrary static host without those
+headers will not run WASIX.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

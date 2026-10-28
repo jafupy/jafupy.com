@@ -1,0 +1,16 @@
+/tty
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/tty/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/tty/sw.js
+  Cache-Control: no-cache
+
+/tty/precache.json
+  Cache-Control: no-cache
+
+/tty/vendor/*
+  Cache-Control: no-cache
