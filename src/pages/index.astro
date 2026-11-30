@@ -4,7 +4,7 @@ import Sig from "$/lib/sig.astro";
 import { addCacheTag } from "@vercel/functions";
 import { getLiveCollection } from "astro:content";
 import { getPostHref, getPostSlug, sortPostsByDate } from "$/lib/blog";
-import { homeTag } from "$/lib/cms-cache";
+import { blogTag, projectsTag } from "$/lib/cms-cache";
 
 const [blog, projectCollection] = await Promise.all([
     getLiveCollection("blog"),
@@ -17,9 +17,9 @@ if (!projectCollection.entries) {
         projectCollection.error ?? new Error("CMS project entries are missing.")
     );
 }
-await addCacheTag(homeTag);
+await addCacheTag([blogTag, projectsTag]);
 
-const posts = sortPostsByDate(blog.entries).slice(0, 2);
+const posts = sortPostsByDate(blog.entries).slice(0, 3);
 const projects = projectCollection.entries.toSorted(
     (a, b) => a.data.order - b.data.order,
 );

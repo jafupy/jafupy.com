@@ -4,7 +4,7 @@ import { CMS_WEBHOOK_SECRET } from "astro:env/server";
 import type { APIRoute } from "astro";
 import { z } from "astro/zod";
 import { cmsSlug } from "$/lib/cms";
-import { blogIndexTag, blogPostTag, homeTag } from "$/lib/cms-cache";
+import { blogPostTag, blogTag, linksTag, projectsTag } from "$/lib/cms-cache";
 
 const publication = z.object({ slug: cmsSlug }).nullable();
 const webhook = z.object({
@@ -33,11 +33,14 @@ export const POST: APIRoute = async ({ request }) => {
 
   const { collection, changes } = payload.data;
   const tags = new Set<string>();
-  if (changes.length && (collection === "blog" || collection === "projects")) {
-    tags.add(homeTag);
+  if (changes.length && collection === "projects") {
+    tags.add(projectsTag);
+  }
+  if (changes.length && collection === "links") {
+    tags.add(linksTag);
   }
   if (changes.length && collection === "blog") {
-    tags.add(blogIndexTag);
+    tags.add(blogTag);
     for (const { before, after } of changes) {
       if (before) tags.add(blogPostTag(before.slug));
       if (after) tags.add(blogPostTag(after.slug));

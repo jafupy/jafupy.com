@@ -2,6 +2,7 @@
 import "$/styles/global.css";
 import Sig from "$/lib/sig.astro";
 import ProgressiveBlur from "$/lib/progressive-blur.astro";
+import SearchPalette from "$/lib/search-palette.svelte";
 
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/brygada-1918";
@@ -64,6 +65,7 @@ const imageURL = new URL(image, Astro.site);
         <meta name="twitter:image:alt" content={imageAlt} />
     </head>
     <body class="mx-auto max-w-[60ch] w-full py-[20vh]">
+        <SearchPalette client:load />
         <slot />
         <Sig />
 

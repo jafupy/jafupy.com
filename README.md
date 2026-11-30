@@ -14,6 +14,12 @@ same shared secret. The webhook clears Vercel's ISR cache for affected articles
 and indexes. The next request renders each affected page from published CMS
 content. The production build does not fetch CMS content.
 
+Publish miscellaneous destinations in `links` with a `title`, `href`, and
+optional `keywords`. The Search button and Cmd/Ctrl+K open the command
+palette. Search ranks published posts, projects, and links using BM25.
+Vercel builds the search index on the first search and regenerates it after
+the CMS webhook invalidates it.
+
 ```sh
 npm create astro@latest -- --template minimal
 ```

@@ -3,12 +3,12 @@ import { addCacheTag } from "@vercel/functions";
 import { getLiveCollection } from "astro:content";
 import Root from "$/layouts/root.astro";
 import { getPostHref, sortPostsByDate } from "$/lib/blog";
-import { blogIndexTag } from "$/lib/cms-cache";
+import { blogTag } from "$/lib/cms-cache";
 import { format } from "$/lib/date";
 
 const { entries, error } = await getLiveCollection("blog");
 if (!entries) throw error ?? new Error("CMS blog entries are missing.");
-await addCacheTag(blogIndexTag);
+await addCacheTag(blogTag);
 const posts = sortPostsByDate(entries);
 ---
 

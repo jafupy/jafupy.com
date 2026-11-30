@@ -7,6 +7,7 @@
 
     --color-fg-0: #000;
     --color-fg-1: #333;
+    --color-page: light-dark(#fff, #111);
 
     --color-link: light-dark(var(--color-blue-400), var(--color-sky-700));
     --color-link-muted: light-dark(var(--color-blue-300), var(--color-sky-800));
@@ -19,7 +20,7 @@
 
     html {
         font-size: 14px;
-        background-color: light-dark(#fff, #111);
+        background-color: var(--color-page);
         color: light-dark(#333, #ccc);
     }
 
@@ -107,7 +108,7 @@
     }
 
     ul.items li > a h3,
-    a:not(:has(*)) {
+    a:not(:has(*)), .link {
         text-decoration: underline;
         text-decoration-color: var(--color-link-muted);
         text-decoration-thickness: 1.5px;
@@ -119,7 +120,7 @@
     }
 
     ul.items li:hover > a h3,
-    a:not(:has(*)):hover {
+    a:not(:has(*)):hover, .link:hover {
         text-decoration-color: var(--color-link);
         text-decoration-thickness: 2px;
     }

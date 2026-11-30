@@ -9,12 +9,12 @@ import { format } from "$/lib/date";
 
 const { year, slug } = Astro.params;
 const parsedSlug = cmsSlug.safeParse(slug);
-if (!parsedSlug.success) return new Response("Not Found", { status: 404 });
+if (!parsedSlug.success) return new Response(null, { status: 404 });
 const { entry: post, error } = await getLiveEntry("blog", { slug: parsedSlug.data });
 if (error && error.name !== "LiveEntryNotFoundError") throw error;
 await addCacheTag(blogPostTag(parsedSlug.data));
 if (!post || getPostYear(post) !== year) {
-    return new Response("Not Found", { status: 404 });
+    return new Response(null, { status: 404 });
 }
 
 const { Content } = await render(post);

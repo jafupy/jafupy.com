@@ -8,7 +8,7 @@ export const GET = ({ site, url }) => {
       "User-agent: *",
       "Allow: /",
       "",
-      `Sitemap: ${origin}/sitemap-index.xml`,
+      `Sitemap: ${origin}/sitemap.xml`,
     ].join("\n"),
     {
       headers: {

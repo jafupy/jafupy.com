@@ -29,7 +29,7 @@ markdown.core.ruler.push("heading_ids", ({ tokens }) => {
   }
 });
 
-function contentEntry({ id, slug, title, frontmatter }: PublishedEntry) {
+export function contentEntry({ id, slug, title, frontmatter }: PublishedEntry) {
   return { id, data: { ...frontmatter, title, slug } };
 }
 
@@ -42,7 +42,7 @@ async function fetchPublished(collection: string, key?: string) {
   });
 }
 
-async function loadPublishedCollection(collection: string) {
+export async function loadPublishedCollection(collection: string) {
   const response = await fetchPublished(collection);
   if (!response.ok) throw new Error(`CMS collection "${collection}" returned HTTP ${response.status}.`);
   return publishedEntries.parse(await response.json());
