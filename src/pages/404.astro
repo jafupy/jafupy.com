@@ -6,7 +6,10 @@ import Root from "$/layouts/root.astro";
     <h1>404</h1>
     <p>
         Page not found. Let's try{" "}
-        <button onclick="search()" class="link hover:cursor-pointer">
+        <button
+            onclick="window.dispatchEvent(new Event('open-cmdk'))"
+            class="link hover:cursor-pointer"
+        >
             searching
         </button>{" "}
         instead?
@@ -18,10 +21,4 @@ import Root from "$/layouts/root.astro";
         </b>{" "}
         while you figure out where you're going.
     </p>
-
-    <script is:inline>
-        function search() {
-            window.dispatchEvent(new Event("open-cmdk"));
-        }
-    </script>
 </Root>

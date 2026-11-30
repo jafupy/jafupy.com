@@ -1,7 +1,6 @@
 ---
 import "$/styles/global.css";
 import Sig from "$/lib/sig.astro";
-import ProgressiveBlur from "$/lib/progressive-blur.astro";
 import SearchPalette from "$/lib/search-palette.svelte";
 
 import "@fontsource-variable/bricolage-grotesque";
@@ -68,7 +67,5 @@ const imageURL = new URL(image, Astro.site);
         <SearchPalette client:load />
         <slot />
         <Sig />
-
-        <ProgressiveBlur />
     </body>
 </html>

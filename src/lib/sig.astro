@@ -22,6 +22,12 @@ const { logo = false } = Astro.props;
         </a>
 
         <div class="flex flex-col mt-4">
+            <button
+                class="link hover:cursor-pointer text-start"
+                onclick="window.dispatchEvent(new Event('open-cmdk'))"
+            >
+                Search
+            </button>
             <a href="mailto:hello@jafupy.com">hello@jafupy.com</a>
             <a href="https://github.com/jafupy">Github</a>
             <a href="/cv">CV / Résumé</a>

@@ -20,6 +20,8 @@
   let query = $state("");
   let response = $state<{ query: string; results?: SearchResult[] }>();
   let input = $state<HTMLInputElement | null>(null);
+  let panel = $state<HTMLDivElement | null>(null);
+  let backdrop = $state<HTMLDivElement | null>(null);
   let history = $state<SearchHistoryEntry[]>([]);
   let browseResults = $state<SearchResult[]>();
   let browseFailed = $state(false);
@@ -71,6 +73,30 @@
     const openPalette = () => setOpen(true);
     window.addEventListener("open-cmdk", openPalette);
     return () => window.removeEventListener("open-cmdk", openPalette);
+  });
+
+  $effect(() => {
+    const viewport = window.visualViewport;
+    const dialog = panel;
+    const overlay = backdrop;
+    if (!open || !viewport || !dialog || !overlay) return;
+
+    // Position the drawer above the on-screen keyboard.
+    const updateDrawerViewport = () => {
+      const bottom = Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop);
+      dialog.style.setProperty("--cmdk-viewport-bottom", `${bottom}px`);
+      dialog.style.setProperty("--cmdk-viewport-height", `${viewport.height}px`);
+      // Keep the page from showing through translucent browser controls below the drawer.
+      overlay.style.setProperty("--cmdk-viewport-bottom", `${bottom}px`);
+    };
+
+    updateDrawerViewport();
+    viewport.addEventListener("resize", updateDrawerViewport);
+    viewport.addEventListener("scroll", updateDrawerViewport);
+    return () => {
+      viewport.removeEventListener("resize", updateDrawerViewport);
+      viewport.removeEventListener("scroll", updateDrawerViewport);
+    };
   });
 
   async function fetchResults(query: string, signal: AbortSignal): Promise<SearchResult[]> {
@@ -153,20 +179,22 @@
 <Dialog.Root bind:open={() => open, setOpen}>
   <Dialog.Portal>
     <Dialog.Overlay
-      class="fixed inset-0 z-60 bg-black/25 dark:bg-black/55"
+      bind:ref={backdrop}
+      class="fixed inset-0 z-60 bg-black/25 max-sm:after:pointer-events-none max-sm:after:absolute max-sm:after:inset-x-0 max-sm:after:bottom-0 max-sm:after:h-[var(--cmdk-viewport-bottom,0px)] max-sm:after:bg-page dark:bg-black/55"
     />
     <Dialog.Content
-      class="fixed inset-x-4 top-[min(18dvh,9rem)] z-61 mx-auto max-w-[65ch] overflow-hidden rounded-xl border border-neutral-200 bg-page shadow-xl shadow-black/15 dark:border-neutral-800 dark:shadow-black/30"
+      bind:ref={panel}
+      class="fixed inset-x-0 bottom-[var(--cmdk-viewport-bottom,0px)] z-61 mx-auto flex max-h-[calc(var(--cmdk-viewport-height,100dvh)*0.85)] flex-col overflow-hidden rounded-t-2xl border-t border-neutral-200 bg-page pb-[env(safe-area-inset-bottom)] shadow-xl shadow-black/15 sm:inset-x-4 sm:top-[min(18dvh,9rem)] sm:bottom-auto sm:max-h-none sm:max-w-[65ch] sm:rounded-xl sm:border sm:pb-0 dark:border-neutral-800 dark:shadow-black/30"
       onOpenAutoFocus={(event) => {
         if (!input) return;
         event.preventDefault();
-        input.focus();
+        input.focus({ preventScroll: true });
       }}
     >
       <Dialog.Title class="sr-only">Search jafupy.com</Dialog.Title>
       <Dialog.Description class="sr-only">Search pages, posts, projects, and links.</Dialog.Description>
-      <Command.Root label="Search" shouldFilter={false} vimBindings={false} loop>
-        <div class="flex items-center gap-3 border-b border-neutral-200 px-3.5 dark:border-neutral-800">
+      <Command.Root class="flex min-h-0 flex-col" label="Search" shouldFilter={false} vimBindings={false} loop>
+        <div class="flex shrink-0 items-center gap-3 border-b border-neutral-200 px-3.5 dark:border-neutral-800">
           <SearchIcon class="size-4 shrink-0 text-neutral-500 dark:text-neutral-400" aria-hidden="true" />
           <Command.Input
             bind:ref={input}
@@ -183,7 +211,7 @@
           </Dialog.Close>
         </div>
         <Command.List
-          class="max-h-[min(55dvh,21rem)] overflow-y-auto overscroll-contain scrollbar-thin"
+          class="min-h-0 overflow-y-auto overscroll-contain scrollbar-thin sm:max-h-[min(55dvh,21rem)]"
           aria-label="Search results"
         >
           <Command.Viewport class="has-[[role=option]]:p-1.5">
