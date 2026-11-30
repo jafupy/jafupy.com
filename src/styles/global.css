@@ -1,53 +1,130 @@
 @import "tailwindcss";
-@import "./typo.css";
-
-@layer base, yap, utilities;
-
-@custom-variant dark (.dark &);
-
-#site::-webkit-scrollbar {
-  width: 0;
-}
 
 @theme {
-  --font-default: "Brygada 1918 Variable", sans;
-  --font-sans: "Bricolage Grotesque Variable", sans;
-  --font-mono: "JetBrains Mono Variable";
-  --font-serif: "Brygada 1918 Variable", serif;
+    --font-sans: "Bricolage Grotesque Variable", sans-serif;
+    --font-mono: "JetBrains Mono Variable", monospace;
+    --font-serif: "Brygada 1918 Variable", serif;
 
-  --spacing-ch-sm: 60ch;
-  --spacing-ch-md: 75ch;
-  --spacing-ch-lg: 90ch;
-  --spacing-ch-xl: 120ch;
+    --color-fg-0: #000;
+    --color-fg-1: #333;
+    --color-page: light-dark(#fff, #111);
 
-  --text-2xs: 0.625rem;
-
-  --color-old-rose: #cb8b8c;
+    --color-link: light-dark(var(--color-blue-400), var(--color-sky-700));
+    --color-link-muted: light-dark(var(--color-blue-300), var(--color-sky-800));
 }
 
 @layer base {
-  body > dither-shader {
-    position: fixed !important;
-    inset: 0 !important;
-    transform: translateY(-8rem);
-    height: calc(100% + 28rem);
-  }
+    :root {
+        color-scheme: light dark;
+    }
 
-  .content-bg {
-    border-top-left-radius: var(--radius-2xl);
-    border-top-right-radius: var(--radius-2xl);
-    background: color-mix(in oklch, white 5%, transparent);
-    border: 1px solid
-      color-mix(in oklch, var(--color-mauve-100) 10%, transparent);
-    border-bottom: 0;
-    backdrop-filter: blur(var(--blur-xl));
-  }
+    html {
+        font-size: 14px;
+        background-color: var(--color-page);
+        color: light-dark(#333, #ccc);
+    }
 
-  .content-padding {
-    padding-inline: 7;
-    padding-block: 5;
-    border-bottom: 1px solid
-      color-mix(in oklch, var(--color-mauve-100) 20%, transparent);
-  }
+    @media (prefers-color-scheme: dark) {
+        svg {
+            color: #eee;
+        }
+        a:hover > svg {
+            color: var(--color-sky-700);
+        }
+    }
 
+    :where(h1, h2, h3):not(.unset) {
+        :where(&:not(.un\:fs)) {
+            font-family: var(--font-serif);
+        }
+        :where(&:not(.un\:fw)) {
+            font-weight: 500;
+        }
+        :where(&:not(.un\:mt)) {
+            margin-top: 0.75em;
+        }
+        :where(&:not(.un\:mb)) {
+            margin-bottom: 0.25em;
+        }
+        :where(&:not(.un\:col)) {
+            color: black;
+            @media (prefers-color-scheme: dark) {
+                color: #eee;
+            }
+        }
+    }
+
+    :where(h1):not(.unset) {
+        font-size: 2.828rem;
+        line-height: 1.15;
+    }
+    :where(h2):not(.unset) {
+        font-size: 2rem;
+        line-height: 1.25;
+    }
+    :where(h3):not(.unset) {
+        font-size: 1.414rem;
+        line-height: 1.4    ;
+    }
+
+    table {
+        width: 100%;
+        margin-block: 1.5rem;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+    }
+
+    :where(th, td) {
+        padding: 0.5rem clamp(0.375rem, 1.5vw, 0.75rem);
+        text-align: start;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+
+        &:first-child {
+            padding-inline-start: 0;
+        }
+
+        &:last-child {
+            padding-inline-end: 0;
+        }
+    }
+
+    thead {
+        border-block-end: 1px solid light-dark(#aaa, #666);
+    }
+
+    th {
+        font-weight: 600;
+        color: light-dark(#000, #eee);
+    }
+
+    tbody > tr + tr {
+        border-block-start: 1px solid light-dark(#eee, #292929);
+    }
+
+    caption {
+        padding-block-start: 0.5rem;
+        caption-side: bottom;
+        font-size: 0.875rem;
+        color: light-dark(#666, #aaa);
+        text-align: start;
+    }
+
+    ul.items li > a h3,
+    a:not(:has(*)), .link {
+        text-decoration: underline;
+        text-decoration-color: var(--color-link-muted);
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 1.5px;
+        transition:
+            text-decoration-color 200ms,
+            text-decoration-thickness 200ms,
+            text-underline-offset 200ms;
+    }
+
+    ul.items li:hover > a h3,
+    a:not(:has(*)):hover, .link:hover {
+        text-decoration-color: var(--color-link);
+        text-decoration-thickness: 2px;
+    }
 }

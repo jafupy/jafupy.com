@@ -1,51 +1,28 @@
 // @ts-check
-import { defineConfig } from "astro/config";
-import vercel from "@astrojs/vercel";
-import sitemap from "@astrojs/sitemap";
-import tailwindcss from "@tailwindcss/vite";
-import svelte from "@astrojs/svelte";
+import { defineConfig, envField } from 'astro/config';
 
-/** @param {{ plugin?: string; message?: string }} log */
-const isBuildToolNodeWarning = (log) =>
-  log?.plugin === "vite:resolve" &&
-  log?.message?.includes("has been externalized for browser compatibility") &&
-  log?.message?.includes("/node_modules/");
+import tailwindcss from '@tailwindcss/vite';
+import react from '@astrojs/react';
+import svelte from '@astrojs/svelte';
+import vercel from '@astrojs/vercel';
+import ttyAssets from './src/tty/assets.mjs';
 
+// https://astro.build/config
 export default defineConfig({
-  site: "https://jafupy.com",
-  markdown: {
-    shikiConfig: {
-      theme: "poimandres",
+  site: 'https://jafupy.com',
+  output: 'server',
+  adapter: vercel({ isr: { exclude: ['/api/cms-webhook', '/api/search'] } }),
+  env: {
+    schema: {
+      CMS_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CMS_WEBHOOK_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
-  adapter: vercel(),
-  output: "server",
-
   vite: {
-    build: {
-      rollupOptions: {
-        onLog(level, log, handler) {
-          if (level === "warn" && isBuildToolNodeWarning(log)) return;
-          handler(level, log);
-        },
-      },
-    },
-
-    resolve: {
-      alias: {
-        $: "/src",
-      },
-
-      noExternal: ["@lucide/svelte"],
-    },
-
     plugins: [tailwindcss()],
-    server: {
-      watch: {
-        ignored: ["**/.vercel/**", "**/dist/**"],
-      },
-    },
+    optimizeDeps: { exclude: ['ghostty-web'] },
+    resolve: { noExternal: ['bits-ui', 'runed', 'svelte-toolbelt'] },
   },
 
-  integrations: [sitemap(), svelte()],
+  integrations: [react(), svelte(), ttyAssets()]
 });

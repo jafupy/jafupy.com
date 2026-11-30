@@ -1,81 +1,80 @@
 ---
-import Root from "$/layouts/minimal.astro";
-import { getPostHref, sortPostsByDate } from "$/lib/blog";
-import Divider from "$/lib/divider.svelte";
-import OverscrollTail from "$/lib/overscroll-tail.astro";
-import { ArrowRightIcon } from "@lucide/svelte";
-import { format } from "$/lib/date";
-import Blurb from "./_blurb.svelte";
-import { getCollection } from "astro:content";
+import Root from "$/layouts/root.astro";
+import Sig from "$/lib/sig.astro";
+import { addCacheTag } from "@vercel/functions";
+import { getLiveCollection } from "astro:content";
+import { getPostHref, getPostSlug, sortPostsByDate } from "$/lib/blog";
+import { blogTag, projectsTag } from "$/lib/cms-cache";
 
-const allPosts = sortPostsByDate(await getCollection("blog"));
-const posts = allPosts.slice(0, 4);
+const [blog, projectCollection] = await Promise.all([
+    getLiveCollection("blog"),
+    getLiveCollection("projects"),
+]);
+if (!blog.entries)
+    throw blog.error ?? new Error("CMS blog entries are missing.");
+if (!projectCollection.entries) {
+    throw (
+        projectCollection.error ?? new Error("CMS project entries are missing.")
+    );
+}
+await addCacheTag([blogTag, projectsTag]);
 
-const latest = posts[0];
+const posts = sortPostsByDate(blog.entries).slice(0, 3);
+const projects = projectCollection.entries.toSorted(
+    (a, b) => a.data.order - b.data.order,
+);
+
+const links = [
+    { label: "GitHub", href: "https://github.com/jafupy" },
+    { label: "Twitter", href: "https://x.com/jafupy" },
+    { label: "hello@jafupy.com", href: "mailto:hello@jafupy.com" },
+    { label: "X", href: "https://x.com/jafupy" },
+];
 ---
 
-<Root
-  description="Personal site of Jacob with writing, software projects, experiments, and notes on code, fiction, and building things."
->
-  <div data-page-content class="content-bg @container">
-    <!-- Blurb + Socials -->
-    <div class="px-7 py-6">
-      <Blurb client:load />
-      <div class="flex items-center gap-6 flex-wrap mt-2">
-        <a
-          href="https://github.com/jafupy"
-          class="font-mono text-sm text-old-rose transition-colors hover:underline underline-offset-4"
-        >
-          GitHub
-        </a>
-        <a
-          href="https://x.com/jafupy"
-          class="font-mono text-sm text-old-rose transition-colors hover:underline underline-offset-4"
-        >
-          Twitter
-        </a>
-        <a
-          href="mailto:hello@jafupy.com"
-          class="font-mono text-sm text-old-rose transition-colors hover:underline underline-offset-4"
-        >
-          hello@jafupy.com
-        </a>
-      </div>
-    </div>
+<Root>
+    <h1 id="im-jacob">I'm Jacob</h1>
+    <p>idk i'm 16 and i do stuff</p>
 
-    <!-- Featured — bleeds 1rem past card edges -->
-    <div class="-mx-4 cursor-pointer group">
-      <a
-        href={getPostHref(latest)}
-        class="p-5 flex flex-col border border-mauve-100/20 rounded-xl bg-mauve-800"
-      >
-        <div
-          class="font-mono text-xs tracking-widest uppercase text-mauve-400 mb-3"
-        >
-          latest yappery/tangent/ragebait/"blog post"
-        </div>
-        <h2
-          class="font-serif text-2xl leading-snug mb-3 group-hover:text-white transition-colors"
-        >
-          {latest.data.title}
-        </h2>
-        <p class="text-mauve-400 text-sm leading-relaxed mb-4">
-          {latest.data.description}
-        </p>
-        <div class="w-full flex items-center gap-2.5 pt-1">
-          <span class="font-mono text-xs text-mauve-400 whitespace-nowrap">
-            {format(latest.data.date)}
-          </span>
-          <Divider />
-          <span
-            class="inline-flex items-center gap-2 font-mono text-xs text-mauve-400 transition-colors group-hover:text-mauve-300"
-          >
-            Read
-            <ArrowRightIcon class="size-4" />
-          </span>
-        </div>
-      </a>
-    </div>
-  </div>
-  <OverscrollTail />
+    <h2 class="unset mt-[1lh]">
+        Notable{" "}
+        <span class="font-semibold text-black dark:text-[#eee]">
+            things I made
+        </span>
+        :
+    </h2>
+
+    <ul class="items mb-[1.0605rem]">
+        {projects.map((project) => (
+            <li class="contents">
+                <a href={project.data.href}>
+                    <h3 id={project.data.slug}>{project.data.title}</h3>
+                    <p>{project.data.description}</p>
+                </a>
+            </li>
+        ))}
+    </ul>
+
+    <a href="https://github.com/jafupy?tab=repositories">...et cetera</a>
+    <br />
+    <br />
+    <h2 class="unset">
+        Oh yeah I{" "}
+        <span class="font-semibold text-black dark:text-[#eee]">yap</span> too
+        sometimes:
+    </h2>
+
+    <ul class="items">
+        {posts.map((post) => (
+            <li class="contents">
+                <a href={getPostHref(post)}>
+                    <h3 id={getPostSlug(post)}>{post.data.title}</h3>
+                    <p>{post.data.description}</p>
+                </a>
+            </li>
+        ))}
+    </ul>
+    <a href="/yap/" class="mt-[1.0605rem] block">
+        ...et cetera.{" "}
+    </a>
 </Root>

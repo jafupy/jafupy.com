@@ -1,0 +1,73 @@
+---
+import "$/styles/global.css";
+import Sig from "$/lib/sig.astro";
+import SearchPalette from "$/lib/search-palette.svelte";
+
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/brygada-1918";
+import "@fontsource-variable/jetbrains-mono";
+
+interface Props {
+    title?: string;
+    description?: string;
+    image?: string;
+    imageAlt?: string;
+    type?: "website" | "article";
+    publishedTime?: Date;
+}
+
+const {
+    title = "Jacob — Jafupy.com",
+    description = "Idk I do stuff",
+    image = "/ogp.png",
+    imageAlt = "Jacob's logo",
+    type = "website",
+    publishedTime,
+} = Astro.props;
+
+const pageTitle = `${title}`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image, Astro.site);
+---
+
+<html lang="en" class="px-8">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.png" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{pageTitle}</title>
+        <meta name="description" content={description} />
+        <meta name="author" content="Jacob" />
+        <link rel="canonical" href={canonicalURL.href} />
+
+        <meta property="og:type" content={type} />
+        <meta property="og:site_name" content="jafupy.com" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalURL.href} />
+        <meta property="og:image" content={imageURL.href} />
+        <meta property="og:image:alt" content={imageAlt} />
+        {type === "article" && publishedTime && (
+            <meta
+                property="article:published_time"
+                content={publishedTime.toISOString()}
+            />
+        )}
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:creator" content="@jafupy" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageURL.href} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+    </head>
+    <body class="mx-auto max-w-[60ch] w-full py-[20vh]">
+        <SearchPalette client:load />
+        <main>
+            <slot />
+        </main>
+        <Sig />
+    </body>
+</html>

@@ -1,0 +1,24 @@
+---
+import TerminalLayout from "$/layouts/term.astro";
+
+export const prerender = true;
+---
+
+<TerminalLayout description="Play mouse-controlled Rust Pong in a WebAssembly terminal.">
+    <main id="viewport" aria-label="Pong">
+        <div id="terminal" aria-label="Interactive terminal"></div>
+    </main>
+    <p
+        id="terminal-status"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+    ></p>
+    <noscript>This terminal needs JavaScript and WebAssembly enabled.</noscript>
+    <script>
+        import { mountTerminal } from "$/tty/client.js";
+        import { setupPwa } from "$/tty/pwa.js";
+        setupPwa(import.meta.env.PROD);
+        mountTerminal("Pong");
+    </script>
+</TerminalLayout>

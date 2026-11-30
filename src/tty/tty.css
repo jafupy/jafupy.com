@@ -1,0 +1,21 @@
+@font-face {
+  font-family: 'JetBrainsMono Nerd Font Mono';
+  src: url('/tty/fonts/JetBrainsMonoNerdFontMono-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: 'JetBrainsMono Nerd Font Mono', monospace;
+  color: #dbe5ec;
+  background: #101820;
+}
+
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+
+#viewport { width: 100%; height: 100dvh; overflow: auto; }
+#terminal { width: 100%; height: 100%; outline: none; }
+#terminal.fixed { width: var(--terminal-width); height: var(--terminal-height); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

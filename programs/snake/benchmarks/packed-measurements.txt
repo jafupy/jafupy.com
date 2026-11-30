@@ -1,0 +1,10 @@
+length=64 ns/frame=715 allocations/frame=0.00 bytes/frame=95.15 writes/frame=1.00
+length=6000 ns/frame=443 allocations/frame=0.00 bytes/frame=44.21 writes/frame=1.00
+length=64 ns/frame=670 allocations/frame=0.00 bytes/frame=95.15 writes/frame=1.00
+length=6000 ns/frame=449 allocations/frame=0.00 bytes/frame=44.21 writes/frame=1.00
+length=64 ns/frame=654 allocations/frame=0.00 bytes/frame=95.15 writes/frame=1.00
+length=6000 ns/frame=401 allocations/frame=0.00 bytes/frame=44.21 writes/frame=1.00
+length=64 ns/frame=674 allocations/frame=0.00 bytes/frame=95.15 writes/frame=1.00
+length=6000 ns/frame=388 allocations/frame=0.00 bytes/frame=44.21 writes/frame=1.00
+length=64 ns/frame=712 allocations/frame=0.00 bytes/frame=95.15 writes/frame=1.00
+length=6000 ns/frame=420 allocations/frame=0.00 bytes/frame=44.21 writes/frame=1.00

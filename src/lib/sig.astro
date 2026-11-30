@@ -1,0 +1,38 @@
+---
+import SigSvg from "./sig-svg.astro";
+
+interface Props {
+    logo?: boolean;
+}
+
+const { logo = false } = Astro.props;
+---
+
+{logo ? (
+    <SigSvg />
+) : (
+    <div class="flex gap-2 md:-translate-x-1/10">
+        <a
+            title="Homepage"
+            aria-label="Homepage"
+            href="/"
+            class="hover:text-link transition-colors contents"
+        >
+            <SigSvg />
+        </a>
+
+        <div class="flex flex-col mt-4">
+            <button
+                class="link hover:cursor-pointer text-start"
+                onclick="window.dispatchEvent(new Event('open-cmdk'))"
+            >
+                Search
+            </button>
+            <a href="mailto:hello@jafupy.com">hello@jafupy.com</a>
+            <a href="https://github.com/jafupy">Github</a>
+            <a href="/cv">CV / Résumé</a>
+            <a href="https://x.com/jafupy">Twitter</a>
+            <a href="https://twitter.com/jafupy">X</a>
+        </div>
+    </div>
+)}

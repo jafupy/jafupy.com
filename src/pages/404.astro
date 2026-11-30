@@ -1,0 +1,24 @@
+---
+import Root from "$/layouts/root.astro";
+---
+
+<Root>
+    <h1>404</h1>
+    <p>
+        Page not found. Let's try{" "}
+        <button
+            onclick="window.dispatchEvent(new Event('open-cmdk'))"
+            class="link hover:cursor-pointer"
+        >
+            searching
+        </button>{" "}
+        instead?
+    </p>
+    <p>
+        Or just play some{" "}
+        <b>
+            <a href="/tty/snake">Snake</a>
+        </b>{" "}
+        while you figure out where you're going.
+    </p>
+</Root>

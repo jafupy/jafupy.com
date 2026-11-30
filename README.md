@@ -1,70 +1,92 @@
-# jafupy.com
+# Astro Starter Kit: Minimal
 
-Source for [jafupy.com](https://jafupy.com), Jacob's personal site.
+## CMS and Vercel
 
-The site is a place for writing, projects, experiments, and small interactive
-pieces. It is built with Astro for routing/content and Svelte for client-side
-interactions.
+Set `CMS_URL` to the CMS origin and `CMS_WEBHOOK_SECRET` to a shared secret
+in the Vercel project. Set those same variables in `.env` for local development.
+In the CMS, sync the schemas by pasting `src/live.config.ts` into **Settings →
+Sync schema**. Publish the entries in `blog` and `projects`, keeping the existing
+slugs to preserve links. The Markdown and JSON files under `src/content/` can
+be used to populate those collections.
 
-## Quick Start
+Set the CMS webhook URL to `https://jafupy.com/api/cms-webhook` and enter the
+same shared secret. The webhook clears Vercel's ISR cache for affected articles
+and indexes. The next request renders each affected page from published CMS
+content. The production build does not fetch CMS content.
+
+Publish miscellaneous destinations in `links` with a `title`, `href`, and
+optional `keywords`. The Search button and Cmd/Ctrl+K open the command
+palette. Search ranks published posts, projects, and links using BM25.
+Vercel builds the search index on the first search and regenerates it after
+the CMS webhook invalidates it.
+
+```sh
+npm create astro@latest -- --template minimal
+```
+
+<!-- ASTRO:REMOVE:START -->
+
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/minimal)
+[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/minimal)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/minimal/devcontainer.json)
+
+<!-- ASTRO:REMOVE:END -->
+
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+
+## 🚀 Project Structure
+
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
+
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build the site to `./.vercel/output/`            |
+| `npm run preview`         | Preview built static routes locally              |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## Browser terminal: `/tty/snake/`
+
+Vanilla-JS Ghostty terminal running the supplied Rust Snake as WASIX. Its writable
+`/workspace` volume is backed by IndexedDB; a scoped PWA service worker caches the
+terminal and bundled program for offline use.
 
 ```sh
 bun install
-bun run dev
+bun run dev                    # Open /tty/snake/; offline caching is disabled in dev
+bun run test:tty               # IndexedDB volume unit tests
+bunx playwright install chromium
+bun run test:tty:browser       # Production build + real-browser/offline tests
+bun run build:snake            # Optional: rebuild the checked-in WASIX binary
 ```
 
-Other useful commands:
+See [terminal usage and persistence](docs/tty.md),
+[hosting headers and offline deployment](docs/tty-hosting.md), and
+[the Rust/WASIX build](programs/snake/WASIX.md). Production needs HTTPS and the
+scoped COOP/COEP headers; deployment on an arbitrary static host without those
+headers will not run WASIX.
 
-```sh
-bun run check
-bun run build
-bun run preview
-```
+## 👀 Want to learn more?
 
-## Architecture
-
-Astro handles the site shell, routes, content collections, server output, and
-deployment adapter. Svelte is used for interactive components such as the
-command palette, telescope text interactions, HUD UI, and emulator pages.
-
-Search is served through Astro Actions in `src/actions/index.ts`. It combines
-static navigation entries, project metadata, command palette tags, and writing
-content, then ranks matches with Fuse.js.
-
-## Repository Map
-
-- `src/pages/`: route entry points
-- `src/layouts/`: shared Astro layouts
-- `src/content/blog/`: writing content
-- `src/content/cmdk-tags/`: command palette filter metadata
-- `src/actions/`: Astro server actions
-- `src/lib/cmdk/`: command palette implementation
-- `src/lib/telescope/`: expandable text interaction components
-- `src/emulator/`: terminal, game, and emulator experiments
-- `src/projects/`: project metadata
-- `src/styles/`: global CSS and typography
-
-## Writing
-
-Published posts live as Markdown files in `src/content/blog/`.
-
-```md
----
-title: Post title
-date: 2026-03-26
-description: Short summary
----
-```
-
-Routes are generated as `/writing/<year>/<slug>/`.
-
-## Deployment
-
-The site is configured for Vercel using `@astrojs/vercel` with server output
-and sitemap generation.
-
-## Licensing
-
-Source code is licensed under the MIT License. Written content under
-`src/content/blog/**` and human-authored text displayed on pages is copyright
-Jacob and all rights reserved. See `LICENSE.md` for details.
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
