@@ -1,11 +1,17 @@
 ---
-import Root from "../layouts/root.astro";
-import Sig from "../lib/sig.astro";
+import Root from "$/layouts/root.astro";
+import Sig from "$/lib/sig.astro";
+
+export const prerender = true;
 ---
 
-<Root>
+<Root
+    title="CV / Résumé"
+    description="Jacob's academic and personal achievements."
+>
     <h1>CV/Résumé or something</h1>
-    <h3>¯\_(ツ)_/¯</h3>
+    <p>My most notable [noun. words are hard], academic and not. Curated.</p>
+    <h3>You???</h3>
     <p>
         If you want to hire me for some reason,{" "}
         <a href="mailto:hello@jafupy.com">email</a> me.
@@ -48,9 +54,7 @@ import Sig from "../lib/sig.astro";
             class="inline-flex size-5 shrink-0 items-center justify-center rounded-full
                    border border-neutral-600 text-xs font-mono font-medium
                     no-underline! duration-200
-                   dark:border-neutral-700 dark:text-neutral-400
-                   dark:hover:border-neutral-200 dark:hover:bg-neutral-200
-                   dark:hover:text-neutral-900 my-auto ml-2"
+                   dark:border-neutral-700 dark:text-neutral-400 my-auto ml-2"
         >
             ?
         </a>
@@ -72,15 +76,16 @@ import Sig from "../lib/sig.astro";
     </h3>
     <p>
         <a href="https://github.com/AlDanial/cloc">Cloc</a> slow. I don't like
-        slow. I made tally. Tally not slow.
+        slow. I made tally. Tally not slow. <br />
     </p>
 
-    <h3>Hello World (End of 2021)</h3>
+    <h3>
+        Hello World <small>(End of 2021)</small>
+    </h3>
     <p>
         I learned Python. I wanted to make the discord bot. Alas, I lost its
         source.
     </p>
 
-    <p class="mt-4">... is this it? Yup. I'm 16. What did you expect?</p>
-    <Sig />
+    <p class="mt-4">... is this it? Uh-huh. I'm 16. What did you expect?</p>
 </Root>

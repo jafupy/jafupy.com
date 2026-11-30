@@ -1,5 +1,7 @@
 ---
-import "../tty/tty.css";
+import "$/tty/tty.css";
+
+const { description = "A local-first WebAssembly terminal. Play Rust Snake, offline." } = Astro.props;
 ---
 
 <!doctype html>
@@ -13,7 +15,7 @@ import "../tty/tty.css";
         <meta name="theme-color" content="#101820" />
         <meta
             name="description"
-            content="A local-first WebAssembly terminal. Play Rust Snake, offline."
+            content={description}
         />
         <link
             rel="preload"

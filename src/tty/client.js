@@ -1,7 +1,9 @@
 import { Ghostty, Terminal, FitAddon } from 'ghostty-web';
-import { executeSnake } from './execution.js';
+import { executeGame } from '$/tty/execution.js';
 
-export async function mountTerminal() {
+import { forwardPongPointer } from '$/tty/pointer.mjs';
+
+export async function mountTerminal(game = 'Snake') {
   const element = document.querySelector('#terminal');
   const status = document.querySelector('#terminal-status');
   const fit = new FitAddon();
@@ -45,17 +47,24 @@ export async function mountTerminal() {
     element.style.setProperty('--terminal-height', `${rect.height}px`);
     element.classList.add('fixed');
     terminal.reset();
-    let result, error;
+    let result, error, stopPointer;
     try {
-      session = await executeSnake({
+      session = await executeGame({
+        game,
         columns: terminal.cols, rows: terminal.rows,
         output: bytes => new Promise(resolve => terminal.write(bytes, resolve)),
         storage: text => { element.dataset.storage = text; },
       });
+      if (game === 'Pong') {
+        stopPointer = forwardPongPointer(element, terminal, data => {
+          if (!ended) void session.input(data).catch(failure);
+        });
+      }
       state('running');
       terminal.focus();
       result = await session.done;
     } catch (cause) { error = cause; }
+    finally { stopPointer?.(); }
     ended = true;
     if (!await finish()) return;
     terminal.reset();
@@ -64,7 +73,7 @@ export async function mountTerminal() {
       state('exited');
       if (!result.ok) message(`Process exited: ${result.reason} (${result.exitCode})`);
     }
-    message('Press Enter to restart Snake.');
+    message(`Press Enter to restart ${game}.`);
   }
 
   try {
@@ -89,7 +98,7 @@ export async function mountTerminal() {
             if (!synced) return;
             state('exited');
             terminal.reset();
-            message('Workspace synced. Press Enter to restart Snake.');
+            message(`Workspace synced. Press Enter to restart ${game}.`);
           });
         } else void start();
       }

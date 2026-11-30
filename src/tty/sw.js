@@ -119,7 +119,9 @@ self.addEventListener('fetch', event => {
     const current = await readManifest();
     if (!current) return fetch(event.request);
     const cache = await caches.open(CACHE_NAME);
-    const key = navigation ? (url.pathname === '/tty' ? '/tty/' : url.pathname) : url.pathname + url.search;
+    const { pathname, search } = url;
+    const page = pathname.endsWith('/') ? pathname : pathname + '/';
+    const key = navigation ? page : pathname + search;
     if (current.urls.includes(key)) {
       const cached = await cache.match(key);
       if (cached) return navigation ? isolatedNavigation(cached) : cached;

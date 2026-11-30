@@ -1,0 +1,35 @@
+---
+import { addCacheTag } from "@vercel/functions";
+import { getLiveCollection } from "astro:content";
+import Root from "$/layouts/root.astro";
+import { getPostHref, sortPostsByDate } from "$/lib/blog";
+import { blogIndexTag } from "$/lib/cms-cache";
+import { format } from "$/lib/date";
+
+const { entries, error } = await getLiveCollection("blog");
+if (!entries) throw error ?? new Error("CMS blog entries are missing.");
+await addCacheTag(blogIndexTag);
+const posts = sortPostsByDate(entries);
+---
+
+<Root title="Yap" description="Writing and thoughts by Jacob.">
+    <h1>Yap</h1>
+    <ul class="items">
+        {posts.map((post) => (
+            <li>
+                <a href={getPostHref(post)}>
+                    <hgroup>
+                        <h3>{post.data.title}</h3>
+                        <time
+                            class="text-sm"
+                            datetime={post.data.date.toISOString()}
+                        >
+                            {format(post.data.date)}
+                        </time>
+                    </hgroup>
+                    <p>{post.data.description}</p>
+                </a>
+            </li>
+        ))}
+    </ul>
+</Root>

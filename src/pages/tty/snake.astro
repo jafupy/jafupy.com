@@ -1,5 +1,7 @@
 ---
-import TerminalLayout from "../../layouts/term.astro";
+import TerminalLayout from "$/layouts/term.astro";
+
+export const prerender = true;
 ---
 
 <TerminalLayout>
@@ -14,8 +16,8 @@ import TerminalLayout from "../../layouts/term.astro";
     ></p>
     <noscript>This terminal needs JavaScript and WebAssembly enabled.</noscript>
     <script>
-        import { mountTerminal } from "../../tty/client.js";
-        import { setupPwa } from "../../tty/pwa.js";
+        import { mountTerminal } from "$/tty/client.js";
+        import { setupPwa } from "$/tty/pwa.js";
         setupPwa(import.meta.env.PROD);
         mountTerminal();
     </script>

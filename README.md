@@ -1,5 +1,19 @@
 # Astro Starter Kit: Minimal
 
+## CMS and Vercel
+
+Set `CMS_URL` to the CMS origin and `CMS_WEBHOOK_SECRET` to a shared secret
+in the Vercel project. Set those same variables in `.env` for local development.
+In the CMS, sync the schemas by pasting `src/live.config.ts` into **Settings →
+Sync schema**. Publish the entries in `blog` and `projects`, keeping the existing
+slugs to preserve links. The Markdown and JSON files under `src/content/` can
+be used to populate those collections.
+
+Set the CMS webhook URL to `https://jafupy.com/api/cms-webhook` and enter the
+same shared secret. The webhook clears Vercel's ISR cache for affected articles
+and indexes. The next request renders each affected page from published CMS
+content. The production build does not fetch CMS content.
+
 ```sh
 npm create astro@latest -- --template minimal
 ```
@@ -41,8 +55,8 @@ All commands are run from the root of the project, from a terminal:
 | :------------------------ | :----------------------------------------------- |
 | `npm install`             | Installs dependencies                            |
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run build`           | Build the site to `./.vercel/output/`            |
+| `npm run preview`         | Preview built static routes locally              |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 

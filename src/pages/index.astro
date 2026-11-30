@@ -1,6 +1,25 @@
 ---
-import Root from "../layouts/root.astro";
-import Sig from "../lib/sig.astro";
+import Root from "$/layouts/root.astro";
+import Sig from "$/lib/sig.astro";
+import { addCacheTag } from "@vercel/functions";
+import { getLiveCollection } from "astro:content";
+import { getPostHref, getPostSlug, sortPostsByDate } from "$/lib/blog";
+import { homeTag } from "$/lib/cms-cache";
+
+const [blog, projectCollection] = await Promise.all([
+    getLiveCollection("blog"),
+    getLiveCollection("projects"),
+]);
+if (!blog.entries) throw blog.error ?? new Error("CMS blog entries are missing.");
+if (!projectCollection.entries) {
+    throw projectCollection.error ?? new Error("CMS project entries are missing.");
+}
+await addCacheTag(homeTag);
+
+const posts = sortPostsByDate(blog.entries).slice(0, 2);
+const projects = projectCollection.entries.toSorted(
+    (a, b) => a.data.order - b.data.order,
+);
 
 const links = [
     { label: "GitHub", href: "https://github.com/jafupy" },
@@ -14,7 +33,7 @@ const links = [
     <h1 id="im-jacob">I'm Jacob</h1>
     <p>idk i'm 16 and i do stuff</p>
 
-    <h2 class="reset mt-[1lh]">
+    <h2 class="unset mt-[1lh]">
         Notable{" "}
         <span class="font-semibold text-black dark:text-[#eee]">
             things I made
@@ -23,74 +42,34 @@ const links = [
     </h2>
 
     <ul class="items mb-[1.0605rem]">
-        <li>
-            <a href="/tally">
-                <h3 id="tally">Tally</h3>
-                <p>
-                    A really fast codebase line counter. up to 500x faster than
-                    cloc.
-                </p>
-            </a>
-        </li>
-        <li>
-            <a>
-                <h3 id="bartop">Bartop</h3>
-                <p>Btop, but in the menubar.</p>
-            </a>
-        </li>
-        <li>
-            <a href="/tty/snake">
-                <h3 id="bartop">Snake</h3>
-                <p>
-                    That old retro game. Now in the browser. Sponsored by WASM
-                </p>
-            </a>
-        </li>
+        {projects.map((project) => (
+            <li class="contents">
+                <a href={project.data.href}>
+                    <h3 id={project.data.slug}>{project.data.title}</h3>
+                    <p>{project.data.description}</p>
+                </a>
+            </li>
+        ))}
     </ul>
 
     <a href="https://github.com/jafupy?tab=repositories">...et cetera</a>
-    <h2 class="reset">
+    <h2 class="unset">
         Oh yeah I{" "}
         <span class="font-semibold text-black dark:text-[#eee]">yap</span> too
         sometimes:
     </h2>
 
     <ul class="items">
-        <li>
-            <a>
-                <h3 id="claude-is-willing-to-kill">
-                    Claude is willing to kill
-                </h3>
-                <p>
-                    Five AI models. One thought experiment. A family stranded at
-                    sea, certain to die — do you make it fast? Most refused.
-                    Claude said yes.
-                </p>
-            </a>
-        </li>
-
-        <li>
-            <a>
-                <h3 id="raycast-is-a-terminal">Raycast is a Terminal</h3>
-                <p>
-                    Raycast is just a terminal with a nice coat of paint. Type a
-                    command, get output. Same thing, prettier result. It even
-                    runs bash scripts.
-                </p>
-            </a>
-        </li>
+        {posts.map((post) => (
+            <li class="contents">
+                <a href={getPostHref(post)}>
+                    <h3 id={getPostSlug(post)}>{post.data.title}</h3>
+                    <p>{post.data.description}</p>
+                </a>
+            </li>
+        ))}
     </ul>
-    <a class="mt-[1.0605rem] block">et cetera. </a>
-    <div class="flex gap-0">
-        <Sig />
-
-        <div class="flex flex-col mt-4">
-            <a href="mailto:hello@jafupy.com">hello@jafupy.com</a>
-            <a href="https://github.com/jafupy">Github</a>
-            <a href="/cv">CV / Résumé</a>
-            <a href="https://x.com/jafupy">Twitter</a>
-            <a href="https://twitter.com/jafupy">X</a>
-        </div>
-        <div class="flex flex-col"></div>
-    </div>
+    <a href="/yap/" class="mt-[1.0605rem] block">
+        ...et cetera.{" "}
+    </a>
 </Root>
