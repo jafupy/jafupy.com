@@ -65,7 +65,9 @@ const imageURL = new URL(image, Astro.site);
     </head>
     <body class="mx-auto max-w-[60ch] w-full py-[20vh]">
         <SearchPalette client:load />
-        <slot />
+        <main>
+            <slot />
+        </main>
         <Sig />
     </body>
 </html>

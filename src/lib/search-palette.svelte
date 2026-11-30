@@ -206,6 +206,10 @@
           <Dialog.Close
             class="grid size-7 shrink-0 cursor-pointer place-items-center rounded text-neutral-500 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-link pointer-coarse:size-10 dark:text-neutral-400 dark:hover:bg-neutral-800"
             aria-label="Close search"
+            onkeydown={(event) => {
+              // Command.Root also handles Enter, even when the button has handled it.
+              if (event.key === "Enter") event.stopPropagation();
+            }}
           >
             <XIcon class="size-4" aria-hidden="true" />
           </Dialog.Close>

@@ -1,25 +1,87 @@
 ---
+import { CopyIcon } from "lucide-svelte";
 import Root from "$/layouts/root.astro";
 
 export const prerender = true;
+
+const installCommand = "curl -fsSL https://jafupy.com/tally.sh | sh";
 ---
 
-<Root>
-    <h1>A Stupidly Fast Line Counter for Codebases</h1>
-    <pre class="my-5 overflow-x-auto rounded-lg border border-mauve-950/10 dark:border-mauve-100/10 bg-mauve-100 dark:bg-mauve-900 p-4 font-mono leading-[1.7] text-[min(0.875rem,calc((87.5cqw-2rem)/25))]">{">"} tally .
+<Root
+    title="Tally"
+    description="Tally is a fast line counter for codebases."
+>
+    <header class="mb-10 flex flex-wrap items-center justify-between gap-4">
+        <a class="text-xl font-semibold no-underline!" href="/tally/">Tally</a>
+        <nav aria-label="Tally" class="flex gap-5 text-sm">
+            <a href="#install">Install</a>
+            <a href="https://github.com/jafupy/tally">GitHub</a>
+        </nav>
+    </header>
 
-    Language Files Lines Blank Comment  Code
-    ────────────────────────────────────────
-    Rust        25 6,407   475      42 5,890
-    TOML        17 2,810   458       0 2,352
-    Markdown     1   121    24       0    97
-    ────────────────────────────────────────
-    Total       43 9,338   957      42 8,339
-</pre>
-    <h2>Install</h2>
-    <pre class="m-0 overflow-x-auto bg-transparent p-4 font-mono text-sm leading-[1.7] text-mauve-950 dark:text-mauve-100"><code>curl -fsSL https://jafupy.com/tally.sh | sh</code></pre>
-    <hr class="mb-5 mt-28 text-neutral-300" />
-    <p>
-        Made by <a href="/">Jacob</a>
-    </p>
+    <div class="font-sans leading-relaxed">
+        <h1>A line counter for codebases.</h1>
+        <p>
+            Tally counts files, lines, blanks, comments, and code, sorted by language.
+        </p>
+
+        <pre
+            class="my-5 overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-100 p-4 font-mono text-sm dark:border-neutral-800 dark:bg-neutral-900"
+        ><code>$ tally .
+Language Files Lines Blank Comment  Code
+────────────────────────────────────────
+Rust        25 6,407   475      42 5,890
+TOML        17 2,810   458       0 2,352
+Markdown     1   121    24       0    97
+────────────────────────────────────────
+Total       43 9,338   957      42 8,339</code></pre>
+
+        <h2 id="install">Install</h2>
+        <div class="my-5 rounded-lg border border-neutral-200 bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900">
+            <div class="flex min-h-11 flex-wrap items-center justify-between gap-2 border-b border-neutral-200 px-3 py-2 text-sm dark:border-neutral-700">
+                <span>Shell</span>
+                <div class="flex items-center gap-2">
+                    <span data-copy-status role="status" class="text-neutral-600 dark:text-neutral-300"></span>
+                    <button
+                        type="button"
+                        class="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md bg-neutral-200 px-3 font-medium hover:bg-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:min-h-11 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+                        data-copy-install
+                        aria-label="Copy install command"
+                    >
+                        <CopyIcon class="size-4" aria-hidden="true" />
+                        Copy
+                    </button>
+                </div>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-sm"><code data-install-command>{installCommand}</code></pre>
+        </div>
+        <p>Installs to <code class="rounded-sm bg-neutral-100 px-1 font-mono text-sm dark:bg-neutral-900">~/.local/bin</code>.</p>
+    </div>
+
+    <footer class="mt-12 mb-6 text-sm text-neutral-600 dark:text-neutral-400">
+        <p>GPL-3.0-or-later. Counts faster than anyone asked it to.</p>
+    </footer>
 </Root>
+
+<script>
+    const button = document.querySelector("[data-copy-install]");
+    const command = document.querySelector("[data-install-command]");
+    const status = document.querySelector("[data-copy-status]");
+
+    if (button && command && status) {
+        let feedbackTimer: number | undefined;
+
+        button.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(command.textContent ?? "");
+                status.textContent = "Copied";
+            } catch {
+                status.textContent = "Couldn’t copy";
+            }
+            window.clearTimeout(feedbackTimer);
+            feedbackTimer = window.setTimeout(() => {
+                status.textContent = "";
+            }, 2000);
+        });
+    }
+</script>
