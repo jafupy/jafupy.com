@@ -10,9 +10,12 @@ const [blog, projectCollection] = await Promise.all([
     getLiveCollection("blog"),
     getLiveCollection("projects"),
 ]);
-if (!blog.entries) throw blog.error ?? new Error("CMS blog entries are missing.");
+if (!blog.entries)
+    throw blog.error ?? new Error("CMS blog entries are missing.");
 if (!projectCollection.entries) {
-    throw projectCollection.error ?? new Error("CMS project entries are missing.");
+    throw (
+        projectCollection.error ?? new Error("CMS project entries are missing.")
+    );
 }
 await addCacheTag(homeTag);
 
@@ -53,6 +56,8 @@ const links = [
     </ul>
 
     <a href="https://github.com/jafupy?tab=repositories">...et cetera</a>
+    <br />
+    <br />
     <h2 class="unset">
         Oh yeah I{" "}
         <span class="font-semibold text-black dark:text-[#eee]">yap</span> too
