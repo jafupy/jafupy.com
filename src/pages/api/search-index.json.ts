@@ -50,9 +50,10 @@ export const GET: APIRoute = async ({ site, url }) => {
     })),
     ...links.entries.flatMap(({ id, data }) => {
       const href = safeHref(data.href, base);
+      const destination = URL.parse(data.href, base);
       return href ? [{
         id: `link:${id}`,
-        title: data.title,
+        title: data.title?.trim() || (destination?.protocol === "mailto:" ? "Email" : destination?.hostname || href),
         href,
         keywords: data.keywords,
         kind: "Link" as const,

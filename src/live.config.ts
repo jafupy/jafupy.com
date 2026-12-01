@@ -29,7 +29,7 @@ const projects = defineCollection({
 const links = defineCollection({
   loader: cmsLoader,
   schema: z.object({
-    title: z.string(),
+    title: z.string().optional(),
     href: z.url(),
     keywords: z.array(z.string()).optional(),
   }),

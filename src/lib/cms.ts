@@ -10,7 +10,6 @@ export const cmsSlug = z.string().regex(/^[A-Za-z0-9._~-]{1,100}$/)
 const publishedEntry = z.object({
   id: z.string(),
   slug: cmsSlug,
-  title: z.string(),
   body: z.string(),
   frontmatter: z.record(z.string(), z.unknown()),
 });
@@ -29,8 +28,8 @@ markdown.core.ruler.push("heading_ids", ({ tokens }) => {
   }
 });
 
-export function contentEntry({ id, slug, title, frontmatter }: PublishedEntry) {
-  return { id, data: { ...frontmatter, title, slug } };
+export function contentEntry({ id, slug, frontmatter }: PublishedEntry) {
+  return { id, data: { ...frontmatter, slug } };
 }
 
 async function fetchPublished(collection: string, key?: string) {
