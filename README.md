@@ -4,10 +4,10 @@
 
 Set `CMS_URL` to the CMS origin and `CMS_WEBHOOK_SECRET` to a shared secret
 in the Vercel project. Set those same variables in `.env` for local development.
-In the CMS, sync the schemas by pasting `src/live.config.ts` into **Settings →
-Sync schema**. Publish the entries in `blog` and `projects`, keeping the existing
-slugs to preserve links. The Markdown and JSON files under `src/content/` can
-be used to populate those collections.
+Manage the `blog`, `projects`, and `links` schemas in the CMS. The site's live
+schemas in `src/live.config.ts` validate the API responses. Publish the entries
+with their existing slugs to preserve links. The Markdown and JSON files under
+`src/content/` can be used to populate those collections.
 
 Set the CMS webhook URL to `https://jafupy.com/api/cms-webhook` and enter the
 same shared secret. The webhook clears Vercel's ISR cache for affected articles

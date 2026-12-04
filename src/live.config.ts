@@ -1,21 +1,19 @@
-// The CMS schema importer recognizes the local name defineCollection.
-import { defineLiveCollection as defineCollection } from "astro:content";
+import { defineLiveCollection } from "astro:content";
 import { z } from "astro/zod";
 import { cmsLoader } from "./lib/cms";
 
-export const blogSchema = z.object({
-  title: z.string(),
-  date: z.coerce.date(),
-  description: z.string(),
-  slug: z.string(),
-});
-
-const blog = defineCollection({
+const blog = defineLiveCollection({
   loader: cmsLoader,
-  schema: blogSchema,
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    description: z.string(),
+    slug: z.string(),
+    body: z.string().optional(),
+  }),
 });
 
-const projects = defineCollection({
+const projects = defineLiveCollection({
   loader: cmsLoader,
   schema: z.object({
     title: z.string(),
@@ -26,7 +24,7 @@ const projects = defineCollection({
   }),
 });
 
-const links = defineCollection({
+const links = defineLiveCollection({
   loader: cmsLoader,
   schema: z.object({
     title: z.string().optional(),

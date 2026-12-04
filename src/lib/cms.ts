@@ -10,8 +10,7 @@ export const cmsSlug = z.string().regex(/^[A-Za-z0-9._~-]{1,100}$/)
 const publishedEntry = z.object({
   id: z.string(),
   slug: cmsSlug,
-  body: z.string(),
-  frontmatter: z.record(z.string(), z.unknown()),
+  fields: z.record(z.string(), z.unknown()),
 });
 const publishedEntries = z.array(publishedEntry);
 type PublishedEntry = z.infer<typeof publishedEntry>;
@@ -28,8 +27,8 @@ markdown.core.ruler.push("heading_ids", ({ tokens }) => {
   }
 });
 
-export function contentEntry({ id, slug, frontmatter }: PublishedEntry) {
-  return { id, data: { ...frontmatter, slug } };
+function contentEntry({ id, slug, fields }: PublishedEntry) {
+  return { id, data: { ...fields, slug } };
 }
 
 async function fetchPublished(collection: string, key?: string) {
@@ -41,7 +40,7 @@ async function fetchPublished(collection: string, key?: string) {
   });
 }
 
-export async function loadPublishedCollection(collection: string) {
+async function loadPublishedCollection(collection: string) {
   const response = await fetchPublished(collection);
   if (!response.ok) throw new Error(`CMS collection "${collection}" returned HTTP ${response.status}.`);
   return publishedEntries.parse(await response.json());
@@ -71,6 +70,10 @@ export const cmsLoader: LiveLoader<Record<string, unknown>, EntryFilter> = {
       entry = match;
     }
 
-    return { ...contentEntry(entry), rendered: { html: markdown.render(entry.body) } };
+    const { body } = entry.fields;
+    return {
+      ...contentEntry(entry),
+      rendered: { html: markdown.render(typeof body === "string" ? body : "") },
+    };
   },
 };
