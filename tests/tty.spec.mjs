@@ -42,7 +42,7 @@ test('the old terminal URL redirects and the PWA starts at Snake', async ({ page
 });
 
 test('fullscreen Ghostty uses the bundled Nerd Font and launches Snake automatically', async ({ page }) => {
-  const font = page.waitForResponse(response => response.url().endsWith('/tty/fonts/JetBrainsMonoNerdFontMono-Regular.ttf'));
+  const font = page.waitForResponse(response => response.url().endsWith('/tty/fonts/JetBrainsMonoNerdFontMono-Regular.woff2'));
   await page.goto('/tty/snake/');
   await waitForSnake(page);
   expect((await font).ok()).toBe(true);

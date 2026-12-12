@@ -70,12 +70,6 @@
   });
 
   $effect(() => {
-    const openPalette = () => setOpen(true);
-    window.addEventListener("open-cmdk", openPalette);
-    return () => window.removeEventListener("open-cmdk", openPalette);
-  });
-
-  $effect(() => {
     const viewport = window.visualViewport;
     const dialog = panel;
     const overlay = backdrop;
@@ -161,16 +155,12 @@
     }
   }
 
-  function handleShortcut(event: KeyboardEvent) {
-    if (event.isComposing || event.repeat || event.altKey || event.shiftKey || event.key.toLowerCase() !== "k") return;
-    if (!event.metaKey && !event.ctrlKey) return;
-    event.preventDefault();
-    setOpen(!open);
+  export function openSearch(toggle = false) {
+    setOpen(toggle ? !open : true);
   }
 </script>
 
 <svelte:window
-  onkeydown={handleShortcut}
   onstorage={(event) => {
     if (event.storageArea === localStorage && (event.key === historyKey || event.key === null)) loadHistory();
   }}

@@ -1,11 +1,12 @@
 ---
 import "$/styles/global.css";
 import Sig from "$/lib/sig.astro";
-import SearchPalette from "$/lib/search-palette.svelte";
 
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/brygada-1918";
 import "@fontsource-variable/jetbrains-mono";
+import bodyFontUrl from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import headingFontUrl from "@fontsource-variable/brygada-1918/files/brygada-1918-latin-wght-normal.woff2?url";
 
 interface Props {
     title?: string;
@@ -34,7 +35,8 @@ const imageURL = new URL(image, Astro.site);
     <head>
         <meta charset="utf-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.png" />
+        <link rel="preload" href={bodyFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+        <link rel="preload" href={headingFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
         <title>{pageTitle}</title>
@@ -64,10 +66,47 @@ const imageURL = new URL(image, Astro.site);
         <meta name="twitter:image:alt" content={imageAlt} />
     </head>
     <body class="mx-auto max-w-[60ch] w-full py-[20vh]">
-        <SearchPalette client:load />
         <main>
             <slot />
         </main>
         <Sig />
     </body>
 </html>
+
+<script>
+    let palette: Awaited<ReturnType<typeof loadSearch>> | undefined;
+    let pending = false;
+
+    async function loadSearch() {
+        const [{ mount }, { default: SearchPalette }] = await Promise.all([
+            import("svelte"),
+            import("$/lib/search-palette.svelte"),
+        ]);
+        return mount(SearchPalette, { target: document.body });
+    }
+
+    async function openSearch(toggle = false) {
+        if (palette) {
+            palette.openSearch(toggle);
+            return;
+        }
+        if (pending) return;
+        pending = true;
+        try {
+            palette = await loadSearch();
+            palette.openSearch();
+        } catch (error) {
+            console.error("Could not open search.", error);
+        } finally {
+            pending = false;
+        }
+    }
+
+    window.addEventListener("open-cmdk", () => void openSearch());
+    window.addEventListener("keydown", (event) => {
+        if (event.isComposing || event.repeat || event.altKey || event.shiftKey || event.key.toLowerCase() !== "k") return;
+        if (!event.metaKey && !event.ctrlKey) return;
+        event.preventDefault();
+        void openSearch(true);
+    });
+</script>
