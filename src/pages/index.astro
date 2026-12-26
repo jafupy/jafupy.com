@@ -3,7 +3,7 @@ import Root from "$/layouts/root.astro";
 import Sig from "$/lib/sig.astro";
 import { addCacheTag } from "@vercel/functions";
 import { getLiveCollection } from "astro:content";
-import { getPostHref, getPostSlug, sortPostsByDate } from "$/lib/blog";
+import { getPostHref, sortPostsByDate } from "$/lib/blog";
 import { blogTag, projectsTag } from "$/lib/cms-cache";
 
 const [blog, projectCollection] = await Promise.all([
@@ -48,7 +48,7 @@ const links = [
         {projects.map((project) => (
             <li class="contents">
                 <a href={project.data.href}>
-                    <h3 id={project.data.slug}>{project.data.title}</h3>
+                    <h3 id={project.id}>{project.data.title}</h3>
                     <p>{project.data.description}</p>
                 </a>
             </li>
@@ -68,7 +68,7 @@ const links = [
         {posts.map((post) => (
             <li class="contents">
                 <a href={getPostHref(post)}>
-                    <h3 id={getPostSlug(post)}>{post.data.title}</h3>
+                    <h3 id={post.id}>{post.data.title}</h3>
                     <p>{post.data.description}</p>
                 </a>
             </li>

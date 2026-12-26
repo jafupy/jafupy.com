@@ -39,7 +39,7 @@ export const GET: APIRoute = async ({ site, url }) => {
     ...projects.entries.map(({ id, data }) => ({
       id: `project:${id}`,
       title: data.title,
-      href: safeHref(data.href, base) ?? `/#${encodeURIComponent(data.slug)}`,
+      href: safeHref(data.href, base) ?? `/#${encodeURIComponent(id)}`,
       description: data.description,
       kind: "Project" as const,
     })),
