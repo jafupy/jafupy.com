@@ -8,6 +8,7 @@ const blog = defineLiveCollection({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string(),
+    slug: z.string(),
     body: z.string().optional(),
   }),
 });
@@ -19,6 +20,7 @@ const projects = defineLiveCollection({
     description: z.string(),
     href: z.string().optional(),
     order: z.number().default(0),
+    slug: z.string().optional(),
   }),
 });
 

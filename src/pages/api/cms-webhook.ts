@@ -3,7 +3,7 @@ import { dangerouslyDeleteByTag } from "@vercel/functions";
 import { CMS_WEBHOOK_SECRET } from "astro:env/server";
 import type { APIRoute } from "astro";
 import { z } from "astro/zod";
-import { cmsId } from "$/lib/cms";
+import { cmsId, cmsSlug } from "$/lib/cms";
 import { blogPostTag, blogTag, linksTag, projectsTag } from "$/lib/cms-cache";
 
 const publication = z.object({ fields: z.record(z.string(), z.unknown()) }).nullable();
@@ -41,7 +41,12 @@ export const POST: APIRoute = async ({ request }) => {
   }
   if (changes.length && collection === "blog") {
     tags.add(blogTag);
-    for (const { id } of changes) tags.add(blogPostTag(id));
+    for (const { before, after } of changes) {
+      for (const publication of [before, after]) {
+        const slug = cmsSlug.safeParse(publication?.fields.slug);
+        if (slug.success) tags.add(blogPostTag(slug.data));
+      }
+    }
   }
 
   if (tags.size) await dangerouslyDeleteByTag([...tags]);

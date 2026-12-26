@@ -1,6 +1,7 @@
 import { addCacheTag } from "@vercel/functions";
 import { getLiveCollection } from "astro:content";
 import type { APIRoute } from "astro";
+import { projectAnchor } from "$/lib/project-anchor";
 import { getPostHref } from "$/lib/blog";
 import { blogTag, linksTag, projectsTag } from "$/lib/cms-cache";
 import { buildSearchIndex } from "$/lib/search";
@@ -39,7 +40,7 @@ export const GET: APIRoute = async ({ site, url }) => {
     ...projects.entries.map(({ id, data }) => ({
       id: `project:${id}`,
       title: data.title,
-      href: safeHref(data.href, base) ?? `/#${encodeURIComponent(id)}`,
+      href: safeHref(data.href, base) ?? `/#${encodeURIComponent(projectAnchor({ id, data }))}`,
       description: data.description,
       kind: "Project" as const,
     })),
