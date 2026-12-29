@@ -17,7 +17,7 @@ const publishedEntries = z.array(publishedEntry);
 type PublishedEntry = z.infer<typeof publishedEntry>;
 type EntryFilter = { id: string } | { slug: string };
 
-const markdown = new MarkdownIt();
+const markdown = new MarkdownIt({ html: true });
 markdown.core.ruler.push("heading_ids", ({ tokens }) => {
   const slugger = new GithubSlugger();
   for (const [index, token] of tokens.entries()) {
