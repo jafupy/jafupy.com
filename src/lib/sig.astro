@@ -16,23 +16,24 @@ const { logo = false } = Astro.props;
             title="Homepage"
             aria-label="Homepage"
             href="/"
-            class="hover:text-link transition-colors contents"
+            class="hover:text-link transition-colors inline-flex shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
             <SigSvg />
         </a>
 
         <div class="flex flex-col mt-4">
             <button
-                class="link hover:cursor-pointer text-start"
+                id="search-button"
+                class="link hover:cursor-pointer text-start inline-flex min-h-8 items-center py-1"
                 onclick="window.dispatchEvent(new Event('open-cmdk'))"
             >
                 Search
             </button>
-            <a href="mailto:hello@jafupy.com">hello@jafupy.com</a>
-            <a href="https://github.com/jafupy">Github</a>
-            <a href="/cv">CV / Résumé</a>
-            <a href="https://x.com/jafupy">Twitter</a>
-            <a href="https://twitter.com/jafupy">X</a>
+            <a class="inline-flex min-h-8 items-center py-1" href="mailto:hello@jafupy.com">hello@jafupy.com</a>
+            <a class="inline-flex min-h-8 items-center py-1" href="https://github.com/jafupy">Github</a>
+            <a class="inline-flex min-h-8 items-center py-1" href="/cv">CV / Résumé</a>
+            <a class="inline-flex min-h-8 items-center py-1" href="https://x.com/jafupy">Twitter</a>
+            <a class="inline-flex min-h-8 items-center py-1" href="https://twitter.com/jafupy">X</a>
         </div>
     </div>
 )}
