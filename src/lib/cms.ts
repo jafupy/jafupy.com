@@ -1,8 +1,7 @@
 import { CMS_URL } from "astro:env/server";
 import type { LiveLoader } from "astro/loaders";
 import { z } from "astro/zod";
-import GithubSlugger from "github-slugger";
-import MarkdownIt from "markdown-it";
+import { renderMarkdown } from "./markdown";
 
 export const cmsId = z.string().regex(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i);
 
@@ -16,17 +15,6 @@ const publishedEntry = z.object({
 const publishedEntries = z.array(publishedEntry);
 type PublishedEntry = z.infer<typeof publishedEntry>;
 type EntryFilter = { id: string } | { slug: string };
-
-const markdown = new MarkdownIt();
-markdown.core.ruler.push("heading_ids", ({ tokens }) => {
-  const slugger = new GithubSlugger();
-  for (const [index, token] of tokens.entries()) {
-    if (token.type !== "heading_open") continue;
-    const text = tokens[index + 1]?.children
-      ?.map((child) => child.content).join("") ?? "";
-    token.attrSet("id", slugger.slug(text));
-  }
-});
 
 function contentEntry({ id, fields }: PublishedEntry) {
   return { id, data: fields };
@@ -75,7 +63,7 @@ export const cmsLoader: LiveLoader<Record<string, unknown>, EntryFilter> = {
     const { body } = entry.fields;
     return {
       ...contentEntry(entry),
-      rendered: { html: markdown.render(typeof body === "string" ? body : "") },
+      rendered: { html: renderMarkdown(typeof body === "string" ? body : "") },
     };
   },
 };

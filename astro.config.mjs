@@ -2,7 +2,6 @@
 import { defineConfig, envField } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
-import react from '@astrojs/react';
 import svelte from '@astrojs/svelte';
 import vercel from '@astrojs/vercel';
 import ttyAssets from './src/tty/assets.mjs';
@@ -11,7 +10,7 @@ import ttyAssets from './src/tty/assets.mjs';
 export default defineConfig({
   site: 'https://jafupy.com',
   output: 'server',
-  adapter: vercel({ isr: { exclude: ['/api/cms-webhook', '/api/search'] } }),
+  adapter: vercel({ isr: { exclude: ['/api/cms-webhook', '/api/search', '/api/cms-image'] } }),
   env: {
     schema: {
       CMS_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
@@ -24,5 +23,5 @@ export default defineConfig({
     resolve: { noExternal: ['bits-ui', 'runed', 'svelte-toolbelt'] },
   },
 
-  integrations: [react(), svelte(), ttyAssets()]
+  integrations: [svelte(), ttyAssets()]
 });

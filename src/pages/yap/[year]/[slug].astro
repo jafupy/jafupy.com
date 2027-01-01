@@ -6,6 +6,7 @@ import { getPostYear } from "$/lib/blog";
 import { cmsSlug } from "$/lib/cms";
 import { blogPostTag } from "$/lib/cms-cache";
 import { format } from "$/lib/date";
+import { postOgImage } from "$/lib/og";
 
 const { year, slug } = Astro.params;
 const parsedSlug = cmsSlug.safeParse(slug);
@@ -23,6 +24,8 @@ const { Content } = await render(post);
 <Root
     title={post.data.title}
     description={post.data.description}
+    image={postOgImage(year, parsedSlug.data)}
+    imageAlt={post.data.title}
     type="article"
     publishedTime={post.data.date}
 >
@@ -31,7 +34,7 @@ const { Content } = await render(post);
         <time datetime={post.data.date.toISOString()}>
             {format(post.data.date)}
         </time>
-        <div class="[&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6">
+        <div class="[&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_img]:my-4 [&_img]:h-auto [&_img]:max-w-full [&_.youtube-embed]:my-4 [&_.youtube-embed]:aspect-video [&_.youtube-embed_iframe]:h-full [&_.youtube-embed_iframe]:w-full [&_.youtube-embed_iframe]:border-0">
             <Content />
         </div>
     </article>
