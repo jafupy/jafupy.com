@@ -1,7 +1,8 @@
 <script lang="ts">
   import { Command, Dialog } from "bits-ui";
   import { FileTextIcon, FolderIcon, GlobeIcon, HistoryIcon, LinkIcon, SearchIcon, XIcon } from "lucide-svelte";
-  import { maxQueryLength, searchPages, type SearchResult } from "./search-results";
+  import { searchIndex, tokenize, type SearchIndex } from "./search";
+  import { destinationKey, maxQueryLength, searchPages, type SearchResult } from "./search-results";
 
   interface SearchHistoryEntry {
     query: string;
@@ -25,6 +26,8 @@
   let history = $state<SearchHistoryEntry[]>([]);
   let browseResults = $state<SearchResult[]>();
   let browseFailed = $state(false);
+  let opener: HTMLElement | null = null;
+  let indexPromise: Promise<SearchIndex> | undefined;
   const hasQuery = $derived(query.trim().length > 0);
   const currentResponse = $derived(response?.query === query ? response : undefined);
   const recentSearches = $derived(history.slice(0, 3));
@@ -93,11 +96,33 @@
     };
   });
 
+  function loadIndex() {
+    indexPromise ??= fetch("/api/search-index.json").then(async (response) => {
+      if (!response.ok) throw new Error("Search index request failed.");
+      return response.json();
+    });
+    return indexPromise;
+  }
+
+  function browseIndex(index: SearchIndex) {
+    const destinations = new Set<string>();
+    return index.documents.filter(({ kind, href }) => {
+      if (kind === "Project") return false;
+      const destination = `${kind}:${destinationKey(href)}`;
+      if (destinations.has(destination)) return false;
+      destinations.add(destination);
+      return true;
+    });
+  }
+
   async function fetchResults(query: string, signal: AbortSignal): Promise<SearchResult[]> {
-    const path = query ? `/api/search?${new URLSearchParams({ q: query })}` : "/api/search";
-    const response = await fetch(path, { signal });
-    if (!response.ok) throw new Error("Search request failed.");
-    return response.json();
+    const index = await loadIndex();
+    if (signal.aborted) throw new DOMException("Aborted", "AbortError");
+    const trimmed = query.slice(0, maxQueryLength);
+    const words = tokenize(trimmed);
+    if (!trimmed) return browseIndex(index);
+    if (!words.length) return [];
+    return searchIndex(index, words, /[\p{L}\p{N}\p{M}]$/u.test(trimmed));
   }
 
   $effect(() => {
@@ -152,10 +177,17 @@
       }
       query = "";
       response = undefined;
+      queueMicrotask(() => {
+        const target = opener?.isConnected ? opener : document.getElementById("search-button");
+        target?.focus();
+      });
     }
   }
 
   export function openSearch(toggle = false) {
+    if (!open) {
+      opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
     setOpen(toggle ? !open : true);
   }
 </script>
@@ -179,6 +211,11 @@
         if (!input) return;
         event.preventDefault();
         input.focus({ preventScroll: true });
+      }}
+      onCloseAutoFocus={(event) => {
+        event.preventDefault();
+        const target = opener?.isConnected ? opener : document.getElementById("search-button");
+        target?.focus();
       }}
     >
       <Dialog.Title class="sr-only">Search jafupy.com</Dialog.Title>

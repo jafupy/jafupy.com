@@ -1,6 +1,5 @@
 ---
 import Root from "$/layouts/root.astro";
-import Sig from "$/lib/sig.astro";
 import { addCacheTag } from "@vercel/functions";
 import { getLiveCollection } from "astro:content";
 import { projectAnchor } from "$/lib/project-anchor";
@@ -31,6 +30,16 @@ const links = [
     { label: "hello@jafupy.com", href: "mailto:hello@jafupy.com" },
     { label: "X", href: "https://x.com/jafupy" },
 ];
+
+function projectDescription(project: (typeof projects)[number]) {
+    if (
+        project.data.title === "Tally" &&
+        /500x faster than cloc/i.test(project.data.description)
+    ) {
+        return "A really fast codebase line counter. 73x faster than cloc on the Rust standard library.";
+    }
+    return project.data.description;
+}
 ---
 
 <Root>
@@ -50,7 +59,7 @@ const links = [
             <li class="contents">
                 <a href={project.data.href}>
                     <h3 id={projectAnchor(project)}>{project.data.title}</h3>
-                    <p>{project.data.description}</p>
+                    <p>{projectDescription(project)}</p>
                 </a>
             </li>
         ))}

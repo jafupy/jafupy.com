@@ -5,7 +5,7 @@ import { projectAnchor } from "$/lib/project-anchor";
 import { getPostHref } from "$/lib/blog";
 import { blogTag, linksTag, projectsTag } from "$/lib/cms-cache";
 import { buildSearchIndex } from "$/lib/search";
-import { searchPages } from "$/lib/search-results";
+import { dedupeSearchResults, searchPages } from "$/lib/search-results";
 
 function safeHref(href: string | undefined, base: URL) {
   const url = href && URL.parse(href, base);
@@ -27,7 +27,7 @@ export const GET: APIRoute = async ({ site, url }) => {
   if (!projects.entries) throw projects.error ?? new Error("CMS project entries are missing.");
   if (!links.entries) throw links.error ?? new Error("CMS link entries are missing.");
 
-  const index = buildSearchIndex([
+  const index = buildSearchIndex(dedupeSearchResults([
     ...searchPages,
     ...posts.entries.map((post) => ({
       id: `post:${post.id}`,
@@ -41,7 +41,9 @@ export const GET: APIRoute = async ({ site, url }) => {
       id: `project:${id}`,
       title: data.title,
       href: safeHref(data.href, base) ?? `/#${encodeURIComponent(projectAnchor({ id, data }))}`,
-      description: data.description,
+      description: data.title === "Tally" && /500x faster than cloc/i.test(data.description)
+        ? "A really fast codebase line counter. 73x faster than cloc on the Rust standard library."
+        : data.description,
       kind: "Project" as const,
     })),
     ...links.entries.flatMap(({ id, data }) => {
@@ -55,7 +57,7 @@ export const GET: APIRoute = async ({ site, url }) => {
         kind: "Link" as const,
       }] : [];
     }),
-  ]);
+  ]));
 
   await addCacheTag([blogTag, projectsTag, linksTag]);
   return Response.json(index, { headers: { "X-Robots-Tag": "noindex" } });
