@@ -29,7 +29,7 @@ export async function mountTerminal(game = 'Snake') {
     }
   }
   function terminalFontSize() {
-    return Math.min(window.innerWidth, window.innerHeight) < 500 || window.innerWidth < 430 ? 11 : 14;
+    return Math.min(window.innerWidth, window.innerHeight) < 500 || window.innerWidth < 430 ? 10 : 14;
   }
   function message(text) {
     if (terminal) terminal.writeln(text);

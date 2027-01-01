@@ -12,6 +12,10 @@ export default defineConfig({
   output: 'server',
   adapter: vercel({
     isr: { exclude: ['/api/cms-webhook', '/api/search', '/api/cms-image/[id]/[name]'] },
+    includeFiles: [
+      './src/og/fonts/Brygada1918-SemiBold.ttf',
+      './src/og/fonts/BricolageGrotesque-Medium.ttf',
+    ],
   }),
   env: {
     schema: {

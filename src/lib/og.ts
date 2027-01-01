@@ -14,5 +14,5 @@ export function postOgImage(year: string, slug: string) {
   for (const href of candidates) {
     if (existsSync(join(process.cwd(), "public", href))) return href;
   }
-  return `/og/yap/${year}/${slug}.png`;
+  return `/og/v2/yap/${year}/${slug}.png`;
 }
