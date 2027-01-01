@@ -13,9 +13,12 @@ bun run dev
 
 Open `/tty/snake/`: Snake launches automatically in an edge-to-edge Ghostty terminal.
 There are no page controls or surrounding chrome. The terminal uses a locally
-bundled JetBrainsMono Nerd Font Mono Regular from Nerd Fonts v3.4.0, loaded before
-Ghostty measures its cells and included in the offline cache. Its SIL Open Font
-License is shipped alongside it in `public/tty/fonts/OFL.txt`.
+bundled subset of JetBrainsMono Nerd Font Mono Regular from Nerd Fonts v3.4.0,
+loaded before Ghostty measures its cells and included in the offline cache. The
+subset keeps the ASCII, box-drawing, and half-block glyphs Snake and Pong use.
+Its SIL Open Font License is shipped alongside it in `public/tty/fonts/OFL.txt`.
+On a coarse pointer or narrow screen, Snake shows tap targets for start, move,
+pause, and menu.
 
 No registry downloads, shell server, network proxy, or guest network access are
 required. The WASIX process runs in browser workers; leaving the page ends it.

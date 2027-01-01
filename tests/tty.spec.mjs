@@ -48,7 +48,8 @@ test('fullscreen Ghostty uses the bundled Nerd Font and launches Snake automatic
   expect((await font).ok()).toBe(true);
   const box = await page.locator('#terminal').boundingBox();
   expect(box).toEqual({ x: 0, y: 0, ...page.viewportSize() });
-  await expect(page.locator('header, footer, button')).toHaveCount(0);
+  await expect(page.locator('header, footer')).toHaveCount(0);
+  await expect(page.locator('#touch-controls')).toBeHidden();
   expect(await page.evaluate(() => document.fonts.check('14px "JetBrainsMono Nerd Font Mono"'))).toBe(true);
   expect(await page.locator('canvas').evaluate(canvas => canvas.getContext('2d').font)).toContain('JetBrainsMono Nerd Font Mono');
   await page.keyboard.press('Enter');

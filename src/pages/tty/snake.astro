@@ -8,6 +8,24 @@ export const prerender = true;
     <main id="viewport" aria-label="Terminal">
         <div id="terminal" aria-label="Interactive terminal"></div>
     </main>
+    <div id="touch-controls" hidden>
+        <p id="touch-help">
+            Tap Classic to start. Use the pad to move, Pause to pause, and Menu to go back.
+        </p>
+        <div class="touch-actions">
+            <button type="button" data-key="enter">Classic</button>
+            <button type="button" data-key="i">Infinite</button>
+            <button type="button" data-key="l">Load</button>
+            <button type="button" data-key="space">Pause</button>
+            <button type="button" data-key="escape">Menu</button>
+        </div>
+        <div class="touch-pad" aria-label="Snake direction controls">
+            <button type="button" data-key="up" aria-label="Up">▲</button>
+            <button type="button" data-key="left" aria-label="Left">◀</button>
+            <button type="button" data-key="down" aria-label="Down">▼</button>
+            <button type="button" data-key="right" aria-label="Right">▶</button>
+        </div>
+    </div>
     <p
         id="terminal-status"
         class="sr-only"
