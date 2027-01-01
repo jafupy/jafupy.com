@@ -41,9 +41,10 @@ export const GET: APIRoute = async ({ params, url }) => {
     : 1200;
 
   const input = Buffer.from(await upstream.arrayBuffer());
-  const image = sharp(input, { failOn: "none" }).rotate();
+  const animated = ((await sharp(input, { failOn: "none" }).metadata()).pages ?? 1) > 1;
+  const image = sharp(input, { failOn: "none", animated });
   const meta = await image.metadata();
-  const output = await image
+  const output = await (animated ? image : image.rotate())
     .resize({
       width: Math.min(width, meta.width ?? width),
       withoutEnlargement: true,

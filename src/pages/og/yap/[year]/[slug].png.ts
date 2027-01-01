@@ -1,8 +1,10 @@
+import { addCacheTag } from "@vercel/functions";
 import type { APIRoute } from "astro";
 import { getLiveEntry } from "astro:content";
 import sharp from "sharp";
 import { getPostYear } from "$/lib/blog";
 import { cmsSlug } from "$/lib/cms";
+import { blogPostTag } from "$/lib/cms-cache";
 
 function escapeXml(value: string) {
   return value.replace(/[&<>"']/g, (char) => (
@@ -36,6 +38,7 @@ export const GET: APIRoute = async ({ params }) => {
 
   const { entry: post, error } = await getLiveEntry("blog", { slug: parsedSlug.data });
   if (error && error.name !== "LiveEntryNotFoundError") throw error;
+  await addCacheTag(blogPostTag(parsedSlug.data));
   if (!post || getPostYear(post) !== year) {
     return new Response(null, { status: 404 });
   }
@@ -50,7 +53,7 @@ export const GET: APIRoute = async ({ params }) => {
   <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#a3e635" stroke-width="4"/>
   <text x="80" y="140" fill="#a3e635" font-size="28" font-family="ui-sans-serif, sans-serif">jafupy.com / yap</text>
   ${text}
-  <text x="80" y="540" fill="#9fb0bd" font-size="28" font-family="ui-sans-serif, sans-serif">${escapeXml(post.data.description).slice(0, 70)}</text>
+  <text x="80" y="540" fill="#9fb0bd" font-size="28" font-family="ui-sans-serif, sans-serif">${escapeXml(post.data.description.slice(0, 70))}</text>
 </svg>`;
 
   const png = await sharp(Buffer.from(svg)).png().toBuffer();

@@ -121,7 +121,6 @@ export async function mountTerminal(game = 'Snake') {
         const input = button && keys[button.dataset.key];
         if (!input) return;
         sendInput(input);
-        terminal.focus();
       });
     }
     // SDK 0.19.1 cannot reliably resize the guest TTY. Keep its grid fixed

@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/tty(?:/.*)?",
+      "source": "/:path(tty(?:/.*)?)",
       "headers": [
         {
           "key": "Content-Security-Policy",

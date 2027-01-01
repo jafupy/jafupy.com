@@ -100,8 +100,22 @@
     indexPromise ??= fetch("/api/search-index.json").then(async (response) => {
       if (!response.ok) throw new Error("Search index request failed.");
       return response.json();
+    }).catch((error) => {
+      indexPromise = undefined;
+      throw error;
     });
     return indexPromise;
+  }
+
+  function restoreFocusTarget() {
+    if (
+      opener?.isConnected &&
+      opener !== document.body &&
+      opener !== document.documentElement
+    ) {
+      return opener;
+    }
+    return document.getElementById("search-button");
   }
 
   function browseIndex(index: SearchIndex) {
@@ -178,8 +192,7 @@
       query = "";
       response = undefined;
       queueMicrotask(() => {
-        const target = opener?.isConnected ? opener : document.getElementById("search-button");
-        target?.focus();
+        restoreFocusTarget()?.focus();
       });
     }
   }
@@ -214,8 +227,7 @@
       }}
       onCloseAutoFocus={(event) => {
         event.preventDefault();
-        const target = opener?.isConnected ? opener : document.getElementById("search-button");
-        target?.focus();
+        restoreFocusTarget()?.focus();
       }}
     >
       <Dialog.Title class="sr-only">Search jafupy.com</Dialog.Title>

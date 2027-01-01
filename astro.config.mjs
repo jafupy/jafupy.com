@@ -10,7 +10,9 @@ import ttyAssets from './src/tty/assets.mjs';
 export default defineConfig({
   site: 'https://jafupy.com',
   output: 'server',
-  adapter: vercel({ isr: { exclude: ['/api/cms-webhook', '/api/search', '/api/cms-image'] } }),
+  adapter: vercel({
+    isr: { exclude: ['/api/cms-webhook', '/api/search', '/api/cms-image/[id]/[name]'] },
+  }),
   env: {
     schema: {
       CMS_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
